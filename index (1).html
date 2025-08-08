@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Raksha Bandhan</title>
+    <style>
+        /* General Setup */
+        :root {
+            --bg-color: #1a0029;
+            --neon-magenta: #ff00ff;
+            --neon-cyan: #00ffff;
+            --neon-gold: #ffd700;
+            --neon-green: #39ff14;
+            --whatsapp-green: #25D366;
+            --dark-violet: #240046;
+            --navy-blue: #020024;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Google Sans', sans-serif, system-ui;
+            color: #fff;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--dark-violet) 0%, var(--navy-blue) 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        /* The main container to hold all content */
+        .container {
+            width: 100%;
+            height: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        
+        /* Screens (Landing and Main Celebration) */
+        #landing-screen, #main-celebration {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1.5s ease-out;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        #main-celebration {
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        /* --- Landing Screen Styles --- */
+        #landing-screen {
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite, zoomInOut 8s ease-in-out infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes zoomInOut {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .landing-text {
+            font-size: clamp(2rem, 8vw, 4rem);
+            font-weight: bold;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+            animation: textGlow 2s infinite alternate;
+        }
+
+        @keyframes textGlow {
+            from { text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px var(--neon-magenta); }
+            to { text-shadow: 0 0 20px #fff, 0 0 30px var(--neon-cyan), 0 0 40px var(--neon-cyan); }
+        }
+        
+        #reveal-button {
+            margin-top: 30px;
+            padding: 15px 30px;
+            font-size: clamp(1rem, 4vw, 1.5rem);
+            font-weight: bold;
+            color: #fff;
+            background-color: transparent;
+            border: 2px solid #fff;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px var(--neon-green), inset 0 0 10px var(--neon-green);
+        }
+        
+        #reveal-button:hover {
+            transform: scale(1.1);
+            background-color: var(--neon-green);
+            color: #000;
+            box-shadow: 0 0 25px var(--neon-green), 0 0 50px var(--neon-green);
+        }
+
+        /* --- Main Celebration Page Styles --- */
+        #main-celebration-content {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-around; /* Changed for better layout */
+            position: relative;
+            z-index: 2;
+        }
+
+        .celebration-header {
+            position: relative;
+            margin-top: -20px; /* Pull it up a bit */
+        }
+
+        #rakhi-title {
+            font-size: clamp(2.2rem, 10vw, 4.5rem);
+            font-weight: bold;
+            text-transform: uppercase;
+            position: relative;
+            z-index: 3;
+            animation: discoLights 4s linear infinite, blink 1s step-end infinite;
+            background-image: linear-gradient(45deg, var(--neon-magenta), var(--neon-cyan), var(--neon-gold), var(--neon-magenta));
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        @keyframes discoLights {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        @keyframes blink {
+            50% { opacity: 0.7; }
+        }
+
+        .title-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120%;
+            height: 150%;
+            background: linear-gradient(45deg, var(--neon-magenta), var(--neon-cyan));
+            filter: blur(40px);
+            opacity: 0.6;
+            z-index: 1;
+            border-radius: 50%;
+            animation: glowRotate 10s linear infinite;
+        }
+
+        @keyframes glowRotate {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        
+        #rakhi-image {
+            width: clamp(150px, 40vw, 220px);
+            max-width: 90%;
+            border-radius: 20px;
+            animation: pulse 4s infinite, shadowGlow 6s infinite alternate;
+            box-shadow: 0 0 20px 5px rgba(255, 0, 255, 0.5);
+            margin-top: 15px; /* Spacing */
+            margin-bottom: 20px;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        @keyframes shadowGlow {
+            0% { box-shadow: 0 0 20px 5px var(--neon-magenta); }
+            50% { box-shadow: 0 0 30px 10px var(--neon-cyan); }
+            100% { box-shadow: 0 0 20px 5px var(--neon-gold); }
+        }
+        
+        .greeting-container {
+            padding: 15px;
+            margin-top: -15px; /* Overlap slightly with image */
+            margin-bottom: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+            width: 90%;
+            max-width: 600px;
+        }
+        
+        .greeting-container::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background: conic-gradient(transparent, var(--neon-gold), transparent 30%);
+            animation: borderGlow 4s linear infinite;
+        }
+
+        @keyframes borderGlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .greeting-container .content {
+             background: var(--bg-color);
+             border-radius: 10px;
+             padding: 20px;
+             position: relative;
+             z-index: 1;
+        }
+        
+        #greeting-message {
+            font-size: clamp(1.1rem, 4.5vw, 1.8rem);
+            line-height: 1.5;
+            word-wrap: break-word;
+        }
+        
+        #greeting-name {
+            display: inline-block;
+            animation: nameGlow 3s infinite alternate, gentleZoom 5s infinite;
+        }
+        
+        @keyframes nameGlow {
+            from { color: var(--neon-magenta); text-shadow: 0 0 10px var(--neon-magenta); }
+            to { color: var(--neon-cyan); text-shadow: 0 0 10px var(--neon-cyan); }
+        }
+
+        @keyframes gentleZoom {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Forms and Buttons Area */
+        .controls-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 90%;
+            max-width: 500px;
+            align-items: center;
+        }
+        
+        .input-group {
+            width: 100%;
+            display: flex;
+            gap: 10px;
+        }
+        
+        input, textarea {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--neon-cyan);
+            border-radius: 10px;
+            padding: 12px;
+            color: #fff;
+            font-size: 1rem;
+            transition: box-shadow 0.3s;
+        }
+        
+        input:focus, textarea:focus {
+            outline: none;
+            box-shadow: 0 0 15px var(--neon-cyan);
+        }
+
+        textarea {
+            resize: none;
+            height: 60px; /* Multi-line */
+        }
+        
+        .buttons-row {
+            display: flex;
+            width: 100%;
+            justify-content: space-around;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .gift-button {
+            background-color: var(--neon-gold);
+            color: #000;
+            padding: 12px 20px;
+            border-radius: 15px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: clamp(0.9rem, 3.5vw, 1.1rem);
+            display: inline-block;
+            transition: transform 0.3s ease;
+            animation: giftPulse 2s infinite, giftBounce 3s infinite ease-in-out;
+            border: 2px solid #fff;
+            box-shadow: 0 0 15px var(--neon-gold);
+        }
+
+        .gift-button:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes giftPulse {
+            0%, 100% { box-shadow: 0 0 15px var(--neon-gold); }
+            50% { box-shadow: 0 0 30px var(--neon-gold); }
+        }
+        @keyframes giftBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .share-button {
+            background-color: var(--whatsapp-green);
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: clamp(0.9rem, 3.5vw, 1.1rem);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .share-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px var(--whatsapp-green);
+        }
+        
+        .share-button svg {
+            width: 24px;
+            height: 24px;
+        }
+        
+        /* Celebration Effects Canvas */
+        #celebration-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none; /* Allows clicks to go through */
+        }
+        
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Landing Screen (Visible Initially) -->
+        <div id="landing-screen">
+            <h1 class="landing-text">Special Raksha Bandhan message waiting for you</h1>
+            <button id="reveal-button">Click to Reveal</button>
+        </div>
+
+        <!-- Main Celebration Page (Hidden Initially) -->
+        <div id="main-celebration">
+            <canvas id="celebration-canvas"></canvas>
+            
+            <div id="main-celebration-content">
+                <div class="celebration-header">
+                    <div class="title-glow"></div>
+                    <h1 id="rakhi-title">Happy Raksha Bandhan</h1>
+                </div>
+                
+                <img id="rakhi-image" src="rakhi.gif" alt="Animated Rakhi">
+
+                <div class="greeting-container">
+                   <div class="content">
+                        <p id="greeting-message">
+                            <span id="greeting-name">Someone</span> ki taraf se: 
+                            <span id="custom-message">aapko Raksha Bandhan ki bahut bahut badhai</span>
+                        </p>
+                   </div>
+                </div>
+
+                <div class="controls-container">
+                    <div class="input-group">
+                        <input type="text" id="name-input" placeholder="Enter your name">
+                        <textarea id="message-input" placeholder="Type your message"></textarea>
+                    </div>
+
+                    <div class="buttons-row">
+                        <!-- 🔥🔥 PASTE YOUR AMAZON AFFILIATE LINK BELOW 🔥🔥 -->
+                        <a href="https://bitli.in/0LV8xeC" target="_blank" class="gift-button">🎁 Special Rakhi Gifts 👇</a>
+                        <button class="share-button" id="share-button">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.75 13.96c.25.13.41.2.52.28.11.08.18.12.21.15.03.03.05.05.05.06.01.02.01.05.01.14 0 .09-.01.19-.04.28-.03.09-.09.2-.18.33-.09.13-.23.3-.42.5-.19.2-.42.42-.72.66-.3.24-.67.5-1.1.75-.44.25-.95.48-1.54.65-.59.18-1.25.28-1.97.28-.92 0-1.77-.14-2.54-.43-.77-.28-1.46-.7-2.04-1.24-.58-.54-1.04-1.18-1.37-1.91-.33-.73-.5-1.53-.5-2.39 0-1.09.23-2.09.68-3 .45-.91 1.07-1.65 1.84-2.22.77-.57 1.66-.98 2.65-1.22.99-.24 2.02-.27 3.06-.09.89.15 1.71.45 2.45.88.74.43 1.36.98 1.83 1.62.47.64.79 1.37.95 2.17.15.8.14 1.6-.02 2.37-.11.53-.3.99-.56 1.37zM12 1.98C6.47 1.98 2 6.45 2 12s4.47 10.02 10 10.02c1.76 0 3.42-.45 4.88-1.25l2.42.74-2.45-2.05c1.4-1.49 2.15-3.41 2.15-5.46C22 6.45 17.53 1.98 12 1.98z"/></svg>
+                            Share
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <audio id="background-music" loop src="rakhi.mp3"></audio>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const landingScreen = document.getElementById('landing-screen');
+            const mainCelebration = document.getElementById('main-celebration');
+            const revealButton = document.getElementById('reveal-button');
+            const backgroundMusic = document.getElementById('background-music');
+            
+            const nameInput = document.getElementById('name-input');
+            const messageInput = document.getElementById('message-input');
+            const greetingName = document.getElementById('greeting-name');
+            const customMessage = document.getElementById('custom-message');
+            const shareButton = document.getElementById('share-button');
+
+            // --- 1. URL Parameter Handling ---
+            const urlParams = new URLSearchParams(window.location.search);
+            const initialName = urlParams.get('name') || 'Someone';
+            const initialMessage = urlParams.get('msg') || 'aapko Raksha Bandhan ki bahut bahut badhai';
+
+            greetingName.textContent = initialName;
+            nameInput.value = initialName;
+            customMessage.textContent = initialMessage;
+            messageInput.value = initialMessage;
+            
+            // --- 2. On Button Click Logic ---
+            revealButton.addEventListener('click', () => {
+                // Fade out landing screen
+                landingScreen.style.opacity = '0';
+                
+                // Set a timeout to hide it completely after transition
+                setTimeout(() => {
+                    landingScreen.style.display = 'none';
+                }, 1500);
+
+                // Reveal main celebration
+                mainCelebration.style.visibility = 'visible';
+                mainCelebration.style.opacity = '1';
+
+                // Play music
+                backgroundMusic.play().catch(e => console.error("Audio playback failed:", e));
+
+                // Start canvas animations
+                startCelebrationEffects();
+            });
+
+            // --- 3. Live Input Update ---
+            nameInput.addEventListener('input', (e) => {
+                greetingName.textContent = e.target.value || 'Someone';
+            });
+
+            messageInput.addEventListener('input', (e) => {
+                customMessage.textContent = e.target.value || 'aapko Raksha Bandhan ki bahut bahut badhai';
+            });
+            
+            // --- 4. WhatsApp Sharing Logic ---
+            shareButton.addEventListener('click', () => {
+                const name = encodeURIComponent(nameInput.value);
+                const msg = encodeURIComponent(messageInput.value);
+                
+                // Construct URL of the current page with new parameters
+                const pageUrl = `${window.location.protocol}//${window.location.host}${window.location.pathname}?name=${name}&msg=${msg}`;
+
+                // Construct the full WhatsApp message
+                const whatsappMsg = `*${decodeURIComponent(name)}* ne aapke liye ek special message bheja hai:\n\n_"${decodeURIComponent(msg)}"\n\nMessage dekhne ke liye neeche diye gaye link par click karein: 👇\n\n${pageUrl}`;
+                
+                const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(whatsappMsg)}`;
+
+                // Open WhatsApp
+                window.open(whatsappUrl, '_blank');
+            });
+            
+            // --- 5. Celebration Effects Canvas ---
+            const canvas = document.getElementById('celebration-canvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            let flowers = [];
+            let balloons = [];
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+            
+            const emojis = ['🌺', '💐', '🥀', '🌹', '🌸', '🌼', '🌻', '🌟', '🌈'];
+            const neonColors = ['#ff00ff', '#00ffff', '#ffd700', '#39ff14'];
+
+            class Particle {
+                constructor(x, y, color) {
+                    this.x = x;
+                    this.y = y;
+                    this.color = color;
+                    this.size = Math.random() * 5 + 1;
+                    this.vx = Math.random() * 4 - 2;
+                    this.vy = Math.random() * 4 - 2;
+                    this.alpha = 1;
+                }
+
+                update() {
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    this.alpha -= 0.02;
+                }
+
+                draw() {
+                    ctx.globalAlpha = this.alpha;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color;
+                    ctx.fill();
+                    ctx.globalAlpha = 1;
+                }
+            }
+            
+            class EmojiParticle {
+                 constructor(emoji, type) {
+                    this.x = Math.random() * canvas.width;
+                    this.y = -50;
+                    this.emoji = emoji;
+                    this.size = Math.random() * 20 + 20; // size
+                    this.speed = Math.random() * 2 + 1; // falling speed
+                    this.rotation = Math.random() * Math.PI * 2;
+                    this.rotationSpeed = Math.random() * 0.02 - 0.01;
+                    this.sway = Math.random() * 2 - 1;
+                    this.swaySpeed = Math.random() * 0.05;
+                 }
+                 
+                 update() {
+                    this.y += this.speed;
+                    this.rotation += this.rotationSpeed;
+                    this.x += Math.sin(this.sway) * 0.5;
+                    this.sway += this.swaySpeed;
+                 }
+                 
+                 draw() {
+                     ctx.save();
+                     ctx.translate(this.x, this.y);
+                     ctx.rotate(this.rotation);
+                     ctx.font = `${this.size}px serif`;
+                     ctx.textAlign = 'center';
+                     ctx.textBaseline = 'middle';
+                     ctx.fillText(this.emoji, 0, 0);
+                     ctx.restore();
+                 }
+            }
+
+            class Balloon {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = canvas.height + 100;
+                    this.size = Math.random() * 40 + 30;
+                    this.color = neonColors[Math.floor(Math.random() * neonColors.length)];
+                    this.speed = Math.random() * 1.5 + 0.5;
+                    this.flicker = 1;
+                }
+
+                update() {
+                    this.y -= this.speed;
+                    this.flicker = Math.random() * 0.5 + 0.5; // flicker effect
+                }
+                
+                draw() {
+                    ctx.fillStyle = this.color;
+                    ctx.globalAlpha = this.flicker;
+                    ctx.shadowColor = this.color;
+                    ctx.shadowBlur = 20;
+                    
+                    // Balloon shape
+                    ctx.beginPath();
+                    ctx.ellipse(this.x, this.y, this.size * 0.7, this.size, 0, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Knot
+                    ctx.beginPath();
+                    ctx.moveTo(this.x, this.y + this.size);
+                    ctx.lineTo(this.x - 5, this.y + this.size + 10);
+                    ctx.lineTo(this.x + 5, this.y + this.size + 10);
+                    ctx.closePath();
+                    ctx.fill();
+
+                    ctx.globalAlpha = 1;
+                    ctx.shadowBlur = 0;
+                }
+            }
+
+            // Function to spawn effects
+            function createBurst() {
+                const x = Math.random() * canvas.width;
+                const y = Math.random() * canvas.height * 0.7; // Burst in upper 70%
+                const color = neonColors[Math.floor(Math.random() * neonColors.length)];
+                for(let i=0; i<30; i++) {
+                    particles.push(new Particle(x, y, color));
+                }
+            }
+
+            // Add new flowers/balloons periodically
+            setInterval(() => {
+                flowers.push(new EmojiParticle(emojis[Math.floor(Math.random() * emojis.length)]));
+            }, 800); // Slower flower rate
+
+            setInterval(() => {
+                balloons.push(new Balloon());
+            }, 3000); // Slower balloon rate
+
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                // Music reactive bursts
+                if(Math.random() < 0.05) { // Random bursts to simulate reactivity
+                    createBurst();
+                }
+
+                // Update and draw particles
+                particles.forEach((p, index) => {
+                    p.update();
+                    p.draw();
+                    if(p.alpha <= 0) particles.splice(index, 1);
+                });
+
+                // Update and draw flowers
+                flowers.forEach((f, index) => {
+                    f.update();
+                    f.draw();
+                    if(f.y > canvas.height + 50) flowers.splice(index, 1);
+                });
+                
+                // Update and draw balloons
+                balloons.forEach((b, index) => {
+                    b.update();
+                    b.draw();
+                    if(b.y < -100) balloons.splice(index, 1);
+                });
+
+                requestAnimationFrame(animate);
+            }
+            
+            // This starts the non-music-reactive animations.
+            function startCelebrationEffects() {
+                 animate();
+            }
+        });
+
+    </script>
+</body>
+</html>
+<script type='text/javascript' src='//pl27370524.profitableratecpm.com/78/9c/c8/789cc81b5b90f8544f85be6e484616c9.js'></script>
